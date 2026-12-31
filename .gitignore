@@ -1,0 +1,6 @@
+playlist.json
+__pycache__/
+*.pyc
+*.spec
+build/
+dist/

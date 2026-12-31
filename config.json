@@ -1,0 +1,14 @@
+{
+  "playlist": [],
+  "mode": 1,
+  "per_video_sec": "0",
+  "start_enable": false,
+  "start_time": "",
+  "stop_enable": false,
+  "stop_time": "",
+  "duration_min": "0",
+  "volume": 1.0,
+  "topmost": false,
+  "hide_on_start": false,
+  "autostart": false
+}
