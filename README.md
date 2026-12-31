@@ -25,8 +25,16 @@
 解压后目录结构：
 ```
 Win7VideoLoopPlayer.exe
-vlc\                (便携版 VLC 3.0.21，含 libvlc.dll)
+vlc\                 (便携版 VLC 3.0.21，含 libvlc.dll)
+安装运行库.bat        (可选：仅当 exe 双击无反应时运行一次)
+vc_redist.x64.exe     (微软 VC++ 2015-2022 x64 运行库)
 ```
+
+**在另一台 Win7 64 位计算机上部署**
+1. 整包拷贝 `Win7VideoLoopPlayer-EXE.zip` 到目标机（U 盘/网络均可），解压到任意目录（路径可含中文，**不要放在需要管理员权限的目录**如 `C:\Program Files`）。
+2. 目标机需为 **Windows 7 SP1 x64**（VLC 3.0.21 的最低要求）；未装 SP1 先升级 SP1。
+3. 双击 `Win7VideoLoopPlayer.exe`。若双击无任何反应，右键「以管理员身份运行」`安装运行库.bat`（补齐 UCRT / VC++ 运行库，仅需一次），然后再双击 exe。
+4. 全部依赖均为相对路径，不写系统目录、不依赖网络；只有勾选「开机自动运行」时才会写当前用户的注册表 Run 项。
 
 > 程序按以下顺序查找 VLC：环境变量 `VLC_DIR` → 程序目录 `vlc\` → `C:\Program Files\VideoLAN\VLC` → `C:\Program Files (x86)\VideoLAN\VLC`。
 
@@ -50,6 +58,7 @@ vlc\                (便携版 VLC 3.0.21，含 libvlc.dll)
 
 | 问题 | 处理 |
 | --- | --- |
+| exe 双击无反应 | 右键管理员运行 `安装运行库.bat` 装 VC++/UCRT 一次；确认系统为 Win7 SP1 x64 |
 | 提示 `Python 3.8 not found` | 联网运行一次 `启动播放器.bat` 自动下载便携 Python；或直接用离线完整包（已内置 `python38\`） |
 | 提示缺少 `libvlc.dll` | 双击 `获取便携VLC.bat` 安装便携版，或安装 VLC 3.0.21，或把 VLC 目录设为环境变量 `VLC_DIR`，或使用方案一的便携版 |
 | 中文路径无法播放 | 请确保 VLC 为 3.0.x（libvlc 3.0 支持 UTF-8 路径） |
