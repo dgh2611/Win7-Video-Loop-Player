@@ -17,9 +17,10 @@
 - **配置持久化**：所有设置与列表自动保存到 `config.json`
 - **快捷键**：`空格` 播放/暂停、`F11` 全屏、`Esc` 退出全屏、`← / →` 上/下一个
 
-## 方案一：免安装 exe（推荐，Win7 上无需 Python）
+## 方案一：免安装 exe（推荐，Win7 上无需 Python / VLC / 联网）
 
-1. 打开本仓库的 **Actions** → `Build Win7 x64 exe` → 手动运行一次，下载构建产物 `Win7VideoLoopPlayer-portable`。
+- 已预构建的离线包 `Win7VideoLoopPlayer-EXE.zip`：解压后直接双击 `Win7VideoLoopPlayer.exe` 即可（同目录已含便携 VLC 3.0.21）。
+- 或从本仓库自行构建：打开 **Actions** → `Build Win7 x64 exe` → 手动运行一次，下载构建产物 `Win7VideoLoopPlayer-portable`。
 2. 解压后目录结构：
    ```
    Win7VideoLoopPlayer.exe
