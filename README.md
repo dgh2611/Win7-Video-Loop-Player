@@ -17,6 +17,13 @@
 - **配置持久化**：所有设置与列表自动保存到 `config.json`
 - **快捷键**：`空格` 播放/暂停、`F11` 全屏、`Esc` 退出全屏、`← / →` 上/下一个
 
+## 一键安装（拖到另一台 Win7 电脑上直接双击）
+
+`一键安装_Win7播放器.exe`（约 103 MB，单文件自解压）包含播放器、便携 VLC 3.0.21、VC++/UCRT 运行库：
+1. 拷到目标 Win7 SP1 x64 电脑，双击（如弹出 UAC 提示，点「是」）。
+2. 自动完成：解压到 `%USERPROFILE%\Win7VideoPlayer` → 静默安装 VC++/UCRT 运行库 → 创建桌面快捷方式 `Win7 Video Loop Player` → 启动播放器。
+3. 之后从桌面快捷方式打开即可；卸载只需删除 `%USERPROFILE%\Win7VideoPlayer` 文件夹和桌面快捷方式。
+
 ## 方案一：免安装 exe（推荐，Win7 上无需 Python / VLC / 联网）
 
 - 已预构建的离线包 `Win7VideoLoopPlayer-EXE.zip`：解压后直接双击 `Win7VideoLoopPlayer.exe` 即可（同目录已含便携 VLC 3.0.21，无需 Python / VLC / 联网）。
