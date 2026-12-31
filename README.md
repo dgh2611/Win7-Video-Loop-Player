@@ -29,15 +29,14 @@
 
 > 程序按以下顺序查找 VLC：环境变量 `VLC_DIR` → 程序目录 `vlc\` → `C:\Program Files\VideoLAN\VLC` → `C:\Program Files (x86)\VideoLAN\VLC`。
 
-## 方案二：源码运行（Win7 64 位）
+## 方案二：源码运行（Win7 64 位，无需手动安装 Python）
 
-1. 安装 **Python 3.8.10 (64-bit)**（Win7 支持的最高版本）：
-   https://www.python.org/downloads/release/python-3810/
-   安装时勾选 `Add Python 3.8 to PATH`。
+1. 下载本仓库全部文件到同一目录，双击 **`启动播放器.bat`**。
+   启动器会优先使用目录内的便携 Python（`python38\`，约 17MB）；若不存在会自动下载解压，无需安装 Python、无需配置 PATH。离线完整包已内置 `python38\` 与 `vlc\`，双击即用。
 2. 安装 **VLC 3.0.21 (64-bit)**（最后一批支持 Win7 的版本），任选其一：
    - **免安装（推荐）**：双击 **`获取便携VLC.bat`**，自动下载便携版 VLC 3.0.21 到程序目录 `vlc\`（约 75MB，需联网一次，之后可离线使用）
    - 或手动下载安装版：https://www.videolan.org/vlc/releases/3.0.21.html
-3. 下载本仓库全部文件到同一目录，双击 **`启动播放器.bat`**。
+3. 若机器已装 Python 3.8.10，启动器也会自动识别。
 
 ## 使用步骤
 
@@ -50,6 +49,7 @@
 
 | 问题 | 处理 |
 | --- | --- |
+| 提示 `Python 3.8 not found` | 联网运行一次 `启动播放器.bat` 自动下载便携 Python；或直接用离线完整包（已内置 `python38\`） |
 | 提示缺少 `libvlc.dll` | 双击 `获取便携VLC.bat` 安装便携版，或安装 VLC 3.0.21，或把 VLC 目录设为环境变量 `VLC_DIR`，或使用方案一的便携版 |
 | 中文路径无法播放 | 请确保 VLC 为 3.0.x（libvlc 3.0 支持 UTF-8 路径） |
 | 某个格式无法解码 | 安装含完整解码器的 VLC 3.0.21 完整版 |
