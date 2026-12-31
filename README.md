@@ -19,14 +19,14 @@
 
 ## 方案一：免安装 exe（推荐，Win7 上无需 Python / VLC / 联网）
 
-- 已预构建的离线包 `Win7VideoLoopPlayer-EXE.zip`：解压后直接双击 `Win7VideoLoopPlayer.exe` 即可（同目录已含便携 VLC 3.0.21）。
+- 已预构建的离线包 `Win7VideoLoopPlayer-EXE.zip`：解压后直接双击 `Win7VideoLoopPlayer.exe` 即可（同目录已含便携 VLC 3.0.21，无需 Python / VLC / 联网）。
 - 或从本仓库自行构建：打开 **Actions** → `Build Win7 x64 exe` → 手动运行一次，下载构建产物 `Win7VideoLoopPlayer-portable`。
-2. 解压后目录结构：
-   ```
-   Win7VideoLoopPlayer.exe
-   vlc\                (便携版 VLC 3.0.21，含 libvlc.dll)
-   ```
-3. 双击 `Win7VideoLoopPlayer.exe` 即可使用；无需安装 Python 或 VLC。
+
+解压后目录结构：
+```
+Win7VideoLoopPlayer.exe
+vlc\                (便携版 VLC 3.0.21，含 libvlc.dll)
+```
 
 > 程序按以下顺序查找 VLC：环境变量 `VLC_DIR` → 程序目录 `vlc\` → `C:\Program Files\VideoLAN\VLC` → `C:\Program Files (x86)\VideoLAN\VLC`。
 
