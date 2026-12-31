@@ -1,2 +1,62 @@
-# Win7-Video-Loop-Player
-Windows 7 64位多功能视频循环/定时播放器：多视频连续播放、列表/单曲循环、定时开始/停止、免安装便携版
+# Win7 多功能视频循环 / 定时播放器
+
+面向 **Windows 7 64 位** 的轻量视频循环与定时播放软件，兼容 Win10 / Win11。
+基于开源 **VideoLAN VLC 3.0** 的 `libvlc.dll`，通过 Python 标准库 `ctypes` 直接调用 Win32 API，**零第三方 Python 依赖**，可离线运行。
+
+## 功能
+
+- **多视频连续播放**：添加文件（多选）/ 递归添加文件夹，自动按列表顺序连续播放
+- **5 种播放模式**：顺序连续（播完停止）、列表循环、单视频循环、随机连续、随机循环
+- **定时播放**：
+  - 定时开始（到点自动启动播放）
+  - 定时停止（到点自动停止）
+  - 本次播放总时长（分钟，0 = 不限）
+  - 单视频限时（秒，播满即切下一个，0 = 播完整视频）
+- **播放列表管理**：双击跳转、删除、上移/下移、清空、载入/保存列表
+- **实用功能**：全屏、窗口置顶、托盘图标与右键菜单、音量/静音、进度拖动、开机自启、启动后最小化
+- **配置持久化**：所有设置与列表自动保存到 `config.json`
+- **快捷键**：`空格` 播放/暂停、`F11` 全屏、`Esc` 退出全屏、`← / →` 上/下一个
+
+## 方案一：免安装 exe（推荐，Win7 上无需 Python）
+
+1. 打开本仓库的 **Actions** → `Build Win7 x64 exe` → 手动运行一次，下载构建产物 `Win7VideoLoopPlayer-portable`。
+2. 解压后目录结构：
+   ```
+   Win7VideoLoopPlayer.exe
+   vlc\                (便携版 VLC 3.0.21，含 libvlc.dll)
+   ```
+3. 双击 `Win7VideoLoopPlayer.exe` 即可使用；无需安装 Python 或 VLC。
+
+> 程序按以下顺序查找 VLC：环境变量 `VLC_DIR` → 程序目录 `vlc\` → `C:\Program Files\VideoLAN\VLC` → `C:\Program Files (x86)\VideoLAN\VLC`。
+
+## 方案二：源码运行（Win7 64 位）
+
+1. 安装 **Python 3.8.10 (64-bit)**（Win7 支持的最高版本）：
+   https://www.python.org/downloads/release/python-3810/
+   安装时勾选 `Add Python 3.8 to PATH`。
+2. 安装 **VLC 3.0.21 (64-bit)**（最后一批支持 Win7 的版本）：
+   https://www.videolan.org/vlc/releases/3.0.21.html
+3. 下载本仓库全部文件到同一目录，双击 **`启动播放器.bat`**。
+
+## 使用步骤
+
+1. 点击「添加文件」或「添加文件夹」导入视频（支持 MP4 / AVI / MKV / WMV / MOV / FLV / TS / RMVB / MPG 等 VLC 可解码格式）。
+2. 在「播放模式」选择循环方式，点击「播放 / 暂停」开始。
+3. 需要定时：勾选「定时开始」或「定时停止」，按 `YYYY-MM-DD HH:MM:SS` 填写时间（如 `2026-12-31 20:00:00`）；也可设置「本次播放时长」或「单视频限时」。
+4. 关闭窗口时自动保存配置，下次打开沿用。
+
+## 常见问题
+
+| 问题 | 处理 |
+| --- | --- |
+| 提示缺少 `libvlc.dll` | 安装 VLC 3.0.21，或把 VLC 目录设为环境变量 `VLC_DIR`，或使用方案一的便携版 |
+| 中文路径无法播放 | 请确保 VLC 为 3.0.x（libvlc 3.0 支持 UTF-8 路径） |
+| 某个格式无法解码 | 安装含完整解码器的 VLC 3.0.21 完整版 |
+| 窗口最小化后继续播放 | 正常行为；托盘图标可右键控制或退出 |
+| 开机自启失效 | 勾选「开机自动运行」会写入当前用户的注册表 Run 项，需保持 `player.py` / exe 路径不变 |
+
+## 技术说明
+
+- 语言：Python 3.8+ 标准库（`ctypes` / Win32 API），无需 pip 安装任何包
+- 播放内核：VideoLAN libvlc 3.0.x（LGPL），通过 `libvlc_media_player_set_hwnd` 将视频嵌入原生窗口
+- 构建：GitHub Actions 使用 Python 3.8.10 + PyInstaller 5.13.2 生成 Win7 SP1 x64 兼容 exe，并附带便携版 VLC

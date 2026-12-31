@@ -1,0 +1,39 @@
+name: Build Win7 x64 exe
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-2019
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.8.10'
+          architecture: 'x64'
+
+      - name: Install PyInstaller (Win7 compatible)
+        run: python -m pip install --upgrade pip==24.0 pyinstaller==5.13.2
+
+      - name: Build exe
+        run: pyinstaller --onefile --windowed --clean --name Win7VideoLoopPlayer player.py
+
+      - name: Bundle portable VLC 3.0.21 (Win7 compatible)
+        shell: pwsh
+        run: |
+          $url = "https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.zip"
+          Invoke-WebRequest -Uri $url -OutFile vlc.zip
+          Expand-Archive -Path vlc.zip -DestinationPath .
+          Move-Item -Path "vlc-3.0.21-win64" -Destination "dist/vlc"
+          Copy-Item -Path "README.md","启动播放器.bat" -Destination "dist/"
+          Remove-Item -Path vlc.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Win7VideoLoopPlayer-portable
+          path: dist/
